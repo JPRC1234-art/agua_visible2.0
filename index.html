@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AguaVisible</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- Acceso -->
+<main id="p-auth" hidden>
+  <h2 style="margin-top:28px">AguaVisible</h2>
+  <p class="nota">Instituto Tecnológico de Ciudad Constitución</p>
+
+  <form id="formRegistro" class="tarjeta">
+    <h2 style="margin-top:0">Crear cuenta</h2>
+    <label for="rNumControl">Número de control</label>
+    <input type="text" id="rNumControl" inputmode="numeric" placeholder="Ej.: 21123456" autocomplete="off">
+    <label for="rUsuario">Nombre de usuario</label>
+    <input type="text" id="rUsuario" placeholder="Ej.: juan.perez" autocomplete="off">
+    <label for="rPass">Contraseña</label>
+    <input type="password" id="rPass" placeholder="Mínimo 4 caracteres" autocomplete="new-password">
+    <p class="error" id="rError"></p>
+    <button type="submit" class="grande">Registrarme</button>
+    <p class="nota" style="margin-top:10px">¿Ya tienes cuenta? <button type="button" class="enlace" id="irLogin">Inicia sesión</button></p>
+  </form>
+
+  <form id="formLogin" class="tarjeta" hidden>
+    <h2 style="margin-top:0">Iniciar sesión</h2>
+    <label for="lNumControl">Número de control o usuario</label>
+    <input type="text" id="lNumControl" autocomplete="username">
+    <label for="lPass">Contraseña</label>
+    <input type="password" id="lPass" autocomplete="current-password">
+    <p class="error" id="lError"></p>
+    <button type="submit" class="grande">Entrar</button>
+    <p class="nota" style="margin-top:10px">¿Aún no tienes cuenta? <button type="button" class="enlace" id="irRegistro">Regístrate</button></p>
+  </form>
+
+  <p class="nota">Versión de prueba: la cuenta se guarda únicamente en este dispositivo.</p>
+</main>
+
+<!-- App principal -->
+<div id="app" hidden>
+  <div class="hero">
+    <div class="hero-in">
+      <h1>AguaVisible · <span id="instituto"></span></h1>
+      <div class="cifra"><span id="litros">0</span> litros</div>
+      <p>de agua desperdiciada, según los reportes de la comunidad del Tecnológico</p>
+      <div class="tanque" aria-hidden="true"><i id="nivel"></i></div>
+      <div class="mini">
+        <span><b id="nRep">0</b> reportes</span>
+        <span><b id="nRes">0</b> resueltos</span>
+        <span><b id="litrosRes">0</b> litros recuperados</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section id="p-reportar">
+      <h2>Reportar un desperdicio</h2>
+      <div class="tarjeta">
+        <label for="foto">1. Toma una foto</label>
+        <input type="file" id="foto" accept="image/*" capture="environment">
+        <img id="previa" class="previa" alt="Vista previa de la foto">
+
+        <label for="lugar">2. ¿En qué lugar del plantel está?</label>
+        <select id="lugar"></select>
+        <label for="lugarOtro" id="lugarOtroLbl" hidden>Especifica el lugar</label>
+        <input type="text" id="lugarOtro" placeholder="Ej.: pasillo frente a Control Escolar" hidden>
+
+        <label for="tipo">3. ¿Qué tipo de desperdicio es?</label>
+        <select id="tipo"></select>
+
+        <label for="duracion">4. ¿Cuánto tiempo lleva así?</label>
+        <select id="duracion"></select>
+
+        <label for="comentario">5. Comentario (opcional)</label>
+        <textarea id="comentario" rows="2" maxlength="200" placeholder="Ej.: frente a la puerta principal del edificio"></textarea>
+
+        <div class="fila"><button type="button" class="sec" id="btnUbi">Usar mi ubicación</button></div>
+        <p class="nota" id="ubiEstado"></p>
+
+        <p class="nota">Litros estimados: <b id="estimado">0</b></p>
+        <button type="button" class="grande" id="btnEnviar">Enviar reporte</button>
+      </div>
+    </section>
+
+    <section id="p-reportes" hidden>
+      <h2>Reportes del Instituto</h2>
+      <div id="lista"></div>
+    </section>
+
+    <section id="p-consejos" hidden>
+      <h2>Reto de la semana</h2>
+      <div class="tarjeta">
+        <p>Haz 3 reportes en los últimos 7 días.</p>
+        <progress id="reto" max="3" value="0"></progress>
+        <p class="nota" id="retoTxt"></p>
+      </div>
+      <h2>Tus insignias</h2>
+      <div class="tarjeta" id="insignias"></div>
+      <h2>Consejos para ahorrar agua</h2>
+      <div class="tarjeta"><ul id="consejos"></ul></div>
+      <button type="button" class="peligro" id="btnBorrar">Borrar todos los reportes de este teléfono</button>
+    </section>
+
+    <section id="p-cuenta" hidden>
+      <div class="tarjeta" style="text-align:center">
+        <div class="avatar" id="iniciales"></div>
+        <h2 style="margin:4px 0" id="cUsuario"></h2>
+        <p class="nota">Número de control: <b id="cNumControl"></b></p>
+        <p class="nota" id="cMisReportes"></p>
+        <button type="button" class="peligro grande" id="btnSalir">Cerrar sesión</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav id="nav" hidden>
+  <button data-p="reportar" aria-current="true">Reportar</button>
+  <button data-p="reportes">Reportes</button>
+  <button data-p="consejos">Consejos</button>
+  <button data-p="cuenta">Cuenta</button>
+</nav>
+<div id="aviso" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
