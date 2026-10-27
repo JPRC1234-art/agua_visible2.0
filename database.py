@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
 """)
 
 # 3. Insertar un dato
-cursor.execute("INSERT INTO usuarios (nombre, numCon) VALUES (?, ?)", ("Juan Pablo Ramirez Caballero", 253110235))
+cursor.execute("INSERT INTO usuarios (nombre, numCon) VALUES (?, ?)", ("Urian Rodriguez Romero", 253110232))
 conexion.commit()  # Guardar cambios
 
 # 4. Leer los datos
