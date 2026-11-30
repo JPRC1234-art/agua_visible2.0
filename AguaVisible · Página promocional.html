@@ -98,7 +98,7 @@ footer{background:#08262e;color:#93B3B8;text-align:center;padding:22px 20px calc
       <span class="etq">💧 Instituto Tecnológico de Ciudad Constitución</span>
       <h1>Si ves agua tirada, <em>hazla visible.</em></h1>
       <p>AguaVisible es la app donde la comunidad del Tecnológico reporta fugas y desperdicios con una foto, ve cuántos litros se pierden y ayuda a recuperarlos.</p>
-      <a class="btn" href="#qr">Probar la app ahora →</a>
+      <a class="btn" id="btnHero" href="./">Probar la app ahora →</a>
     </div>
     <div class="tel" aria-hidden="true">
       <div class="pant">
@@ -167,10 +167,14 @@ footer{background:#08262e;color:#93B3B8;text-align:center;padding:22px 20px calc
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-// Cambia este enlace por la dirección real donde esté publicada la app
-const APP_URL = "https://TU-USUARIO.github.io/agua_visible2.0/";
+// La app (index.html) vive en la misma carpeta que esta página.
+// En GitHub Pages queda: https://jprc1234-art.github.io/agua_visible2.0/
+const URL_PAGES = "https://github.com/JPRC1234-art/agua_visible2.0.git";
+const APP_URL = location.protocol.startsWith("http")
+  ? new URL("./", location.href).href
+  : URL_PAGES;
 
-document.getElementById("btnApp").href = APP_URL;
+["btnApp", "btnHero"].forEach(id => document.getElementById(id).href = APP_URL);
 document.getElementById("txtApp").href = APP_URL;
 document.getElementById("txtApp").textContent = APP_URL;
 try {
