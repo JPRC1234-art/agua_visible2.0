@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AguaVisible · Cada gota cuenta</title>
+<style>
+:root{--fondo:#EEF5F4;--tarjeta:#fff;--texto:#12333B;--suave:#5B7A80;--agua:#1F7A8C;--profundo:#0B3C49;--alerta:#E9A23B;--borde:#CFE0DE;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fondo:#0A1F24;--tarjeta:#10303A;--texto:#E3F0EE;--suave:#93B3B8;--borde:#24505C;--agua:#4FB3C7;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#0A1F24;--tarjeta:#10303A;--texto:#E3F0EE;--suave:#93B3B8;--borde:#24505C;--agua:#4FB3C7;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.6 "Trebuchet MS","Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3,.cifra{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--suave);max-width:560px;margin:0 auto 36px}
+.btn{display:inline-block;padding:14px 26px;border-radius:30px;background:var(--alerta);color:#2b1a00;font-weight:bold;text-decoration:none;font-size:1.05rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(233,162,59,.4)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Hero */
+.hero{position:relative;background:linear-gradient(170deg,#0B3C49 0%,#1F7A8C 100%);color:#fff;padding:56px 0 90px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center}
+.etq{display:inline-block;background:rgba(255,255,255,.15);padding:5px 14px;border-radius:20px;font-size:.9rem;margin-bottom:16px}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem)}
+.hero h1 em{color:var(--alerta);font-style:normal}
+.hero p{color:#D3EAEE;font-size:1.15rem;margin:18px 0 26px}
+.gota{position:absolute;bottom:-40px;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:rgba(255,255,255,.18);animation:sube 9s linear infinite}
+.gota:nth-child(1){left:8%;animation-delay:0s}.gota:nth-child(2){left:24%;animation-delay:2s;width:12px;height:12px}
+.gota:nth-child(3){left:46%;animation-delay:4s;width:24px;height:24px}.gota:nth-child(4){left:68%;animation-delay:1s}
+.gota:nth-child(5){left:86%;animation-delay:5s;width:14px;height:14px}
+@keyframes sube{to{bottom:110%;opacity:0}}
+.ola{position:absolute;left:0;right:0;bottom:-1px;height:50px;z-index:3;display:block;width:100%}
+.ola path{fill:var(--fondo)}
+
+/* Teléfono */
+.tel{width:260px;margin:0 auto;background:#0a1f24;border-radius:34px;padding:12px;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(3deg);animation:flota 5s ease-in-out infinite}
+@keyframes flota{50%{transform:rotate(3deg) translateY(-10px)}}
+.pant{background:var(--fondo);color:var(--texto);border-radius:24px;overflow:hidden;font-size:.8rem}
+.pant .top{background:#0B3C49;color:#fff;padding:14px}
+.pant .top b{font:2rem Georgia,serif;display:block;color:#fff}
+.pant .top small{color:#B9D9DE}
+.pant .nivel{height:7px;border-radius:5px;background:#1c5566;margin-top:8px;overflow:hidden}
+.pant .nivel i{display:block;height:100%;width:68%;background:var(--alerta)}
+.pant .cuerpo{padding:12px}
+.campo{background:var(--tarjeta);border:1px solid var(--borde);border-radius:8px;padding:7px 9px;margin-bottom:7px}
+.campo small{display:block;color:var(--suave)}
+.pant .env{background:var(--agua);color:#fff;text-align:center;border-radius:8px;padding:9px;font-weight:bold;margin-top:4px}
+
+/* Cifras */
+.cifras{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.card{background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px;padding:24px;text-align:center}
+.cifra{font-size:2.6rem;color:var(--agua)}
+.card p{margin:6px 0 0;color:var(--suave);font-size:.95rem}
+.nota{text-align:center;color:var(--suave);font-size:.85rem;margin-top:18px}
+
+/* Pasos */
+.pasos{display:grid;gap:18px;grid-template-columns:repeat(4,1fr);counter-reset:p}
+.paso{background:var(--tarjeta);border:1px solid var(--borde);border-radius:18px;padding:22px 18px;position:relative}
+.paso::before{counter-increment:p;content:counter(p);position:absolute;top:-16px;left:16px;width:34px;height:34px;border-radius:50%;background:var(--alerta);color:#2b1a00;font:bold 1.1rem Georgia,serif;display:flex;align-items:center;justify-content:center}
+.paso h3{font-size:1.15rem;margin:8px 0 6px}
+.paso p{margin:0;color:var(--suave);font-size:.95rem}
+
+/* Funciones */
+.func{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.func .card{text-align:left}
+.func .ico{font-size:2rem}
+.func h3{font-size:1.15rem;margin:8px 0 6px}
+.func p{margin:0;color:var(--suave);font-size:.95rem}
+.ins{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ins span{padding:4px 12px;border-radius:20px;border:1px solid var(--borde);color:var(--suave);font-size:.85rem}
+.ins span.on{background:var(--agua);border-color:var(--agua);color:#fff}
+
+/* Final con QR */
+.final{background:linear-gradient(170deg,#0B3C49,#1F7A8C);color:#fff;text-align:center;padding:70px 0 56px}
+.final h2{color:#fff}
+.final .sub{color:#D3EAEE}
+.qrcaja{display:inline-block;background:#fff;padding:16px;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.35);margin:6px 0 16px;line-height:0}
+.qrcaja img,.qrcaja canvas{max-width:100%;height:auto}
+.enlace{display:block;color:#D3EAEE;word-break:break-all;font-size:.9rem;margin-top:8px}
+footer{background:#08262e;color:#93B3B8;text-align:center;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));font-size:.9rem}
+
+.rev{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rev.vis{opacity:1;transform:none}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}.cifras,.func{grid-template-columns:1fr}.pasos{grid-template-columns:1fr 1fr}.tel{width:230px}}
+@media (max-width:480px){.pasos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.gota,.tel{animation:none}.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <i class="gota"></i><i class="gota"></i><i class="gota"></i><i class="gota"></i><i class="gota"></i>
+  <div class="wrap">
+    <div>
+      <span class="etq">💧 Instituto Tecnológico de Ciudad Constitución</span>
+      <h1>Si ves agua tirada, <em>hazla visible.</em></h1>
+      <p>AguaVisible es la app donde la comunidad del Tecnológico reporta fugas y desperdicios con una foto, ve cuántos litros se pierden y ayuda a recuperarlos.</p>
+      <a class="btn" href="#qr">Probar la app ahora →</a>
+    </div>
+    <div class="tel" aria-hidden="true">
+      <div class="pant">
+        <div class="top"><small>AguaVisible</small><b>7,200 litros</b><small>de agua desperdiciada</small><div class="nivel"><i></i></div></div>
+        <div class="cuerpo">
+          <div class="campo"><small>Lugar</small>Edificio B</div>
+          <div class="campo"><small>Tipo</small>Fuga en pasillos o patios</div>
+          <div class="campo"><small>Tiempo así</small>1 día</div>
+          <div class="env">Enviar reporte</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="ola" viewBox="0 0 1200 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25 Q150 0 300 25 T600 25 T900 25 T1200 25 V50 H0Z"/></svg>
+</header>
+
+<section class="rev">
+  <div class="wrap">
+    <h2>Una gota parece poco. Un día entero, no.</h2>
+    <p class="sub">Estimaciones que usa la app, por día de desperdicio continuo:</p>
+    <div class="cifras">
+      <div class="card"><div class="cifra"><span data-n="120">0</span> L</div><p>Un simple goteo</p></div>
+      <div class="card"><div class="cifra"><span data-n="7200">0</span> L</div><p>Una fuga en pasillo o patio</p></div>
+      <div class="card"><div class="cifra"><span data-n="12000">0</span> L</div><p>Una manguera abierta</p></div>
+    </div>
+    <p class="nota">Valores aproximados calculados por el prototipo a partir de litros por hora.</p>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <h2>Reportar toma menos de un minuto</h2>
+    <p class="sub">Sin trámites ni papeleo: solo tu celular.</p>
+    <div class="pasos">
+      <div class="paso"><h3>Toma una foto</h3><p>Captura la fuga, la llave abierta o el riego excesivo.</p></div>
+      <div class="paso"><h3>Indica el lugar</h3><p>Elige entre edificios, canchas, baños, jardines y más del plantel.</p></div>
+      <div class="paso"><h3>Elige el tipo</h3><p>La app estima cuántos litros se pierden según el tiempo que lleva así.</p></div>
+      <div class="paso"><h3>Envía y listo</h3><p>Tu reporte suma al contador y todos pueden verlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rev" style="padding-top:20px">
+  <div class="wrap">
+    <h2>Hecha para que dé gusto participar</h2>
+    <p class="sub">Todo lo que necesitas para ser parte del cambio.</p>
+    <div class="func">
+      <div class="card"><div class="ico">📍</div><h3>Con ubicación</h3><p>Adjunta tu ubicación para que se encuentre el punto exacto en el mapa.</p></div>
+      <div class="card"><div class="ico">🏆</div><h3>Retos e insignias</h3><p>Cumple el reto semanal de 3 reportes y desbloquea logros.</p><div class="ins"><span class="on">Primer aviso</span><span class="on">Agua salvada</span><span>Guardián del agua</span></div></div>
+      <div class="card"><div class="ico">🌱</div><h3>Consejos útiles</h3><p>Hábitos simples para ahorrar agua en la escuela y en casa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="qr">
+  <div class="wrap">
+    <h2>Escanea y suma tu gota</h2>
+    <p class="sub">Apunta la cámara de tu celular al código y abre AguaVisible al instante.</p>
+    <div class="qrcaja"><div id="codigoQR"></div></div>
+    <a class="btn" id="btnApp" href="#qr">Abrir AguaVisible</a>
+    <a class="enlace" id="txtApp" href="#qr"></a>
+  </div>
+</section>
+
+<footer>AguaVisible · Proyecto de sustentabilidad · Instituto Tecnológico de Ciudad Constitución</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Cambia este enlace por la dirección real donde esté publicada la app
+const APP_URL = "https://TU-USUARIO.github.io/agua_visible2.0/";
+
+document.getElementById("btnApp").href = APP_URL;
+document.getElementById("txtApp").href = APP_URL;
+document.getElementById("txtApp").textContent = APP_URL;
+try {
+  new QRCode(document.getElementById("codigoQR"), {text: APP_URL, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M});
+} catch (e) {
+  document.getElementById("codigoQR").textContent = "Usa el botón de abajo para abrir la app.";
+}
+
+// Contadores y aparición al hacer scroll
+const formato = n => Math.round(n).toLocaleString("es-MX");
+function contar(el) {
+  const meta = Number(el.dataset.n), t0 = performance.now(), dur = 1600;
+  (function paso(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    el.textContent = formato(meta * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(paso);
+  })(t0);
+}
+const obs = new IntersectionObserver(items => items.forEach(i => {
+  if (!i.isIntersecting) return;
+  i.target.classList.add("vis");
+  i.target.querySelectorAll("[data-n]").forEach(contar);
+  obs.unobserve(i.target);
+}), {threshold: .2});
+document.querySelectorAll(".rev").forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
