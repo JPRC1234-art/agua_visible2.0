@@ -98,7 +98,7 @@ footer{background:#08262e;color:#93B3B8;text-align:center;padding:22px 20px calc
       <span class="etq">💧 Instituto Tecnológico de Ciudad Constitución</span>
       <h1>Si ves agua tirada, <em>hazla visible.</em></h1>
       <p>AguaVisible es la app donde la comunidad del Tecnológico reporta fugas y desperdicios con una foto, ve cuántos litros se pierden y ayuda a recuperarlos.</p>
-      <a class="btn" id="btnHero" href="./">Probar la app ahora →</a>
+      <a class="btn" id="btnHero" href="index.html">Probar la app ahora →</a>
     </div>
     <div class="tel" aria-hidden="true">
       <div class="pant">
@@ -158,27 +158,37 @@ footer{background:#08262e;color:#93B3B8;text-align:center;padding:22px 20px calc
     <h2>Escanea y suma tu gota</h2>
     <p class="sub">Apunta la cámara de tu celular al código y abre AguaVisible al instante.</p>
     <div class="qrcaja"><div id="codigoQR"></div></div>
-    <a class="btn" id="btnApp" href="#qr">Abrir AguaVisible</a>
+    <a class="btn" id="btnApp" href="index.html">Abrir AguaVisible</a>
     <a class="enlace" id="txtApp" href="#qr"></a>
   </div>
 </section>
 
-<footer>AguaVisible · Proyecto de sustentabilidad · Instituto Tecnológico de Ciudad Constitución</footer>
+<footer>AguaVisible · Proyecto de sustentabilidad · Instituto Tecnológico de Ciudad Constitución · versión 3</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-// La app (index.html) vive en la misma carpeta que esta página.
-// En GitHub Pages queda: https://jprc1234-art.github.io/agua_visible2.0/
-const URL_PAGES = "https://github.com/JPRC1234-art/agua_visible2.0.git";
-const APP_URL = location.protocol.startsWith("http")
-  ? new URL("./", location.href).href
-  : URL_PAGES;
+// Los botones abren el index.html de esta misma carpeta.
+// El QR necesita una dirección que el celular pueda abrir (internet o tu red),
+// no un archivo de tu PC; por eso, si esta página está en file:// o en github.com,
+// el QR usa la web publicada con GitHub Pages.
+const URL_PAGES = "https://jprc1234-art.github.io/agua_visible2.0/index.html";
+const enRepositorio = /(^|\.)github\.com$|githubusercontent\.com$/.test(location.hostname);
+const esLocal = location.protocol === "file:";
+const APP_URL = enRepositorio ? URL_PAGES : new URL("index.html", location.href).href;
+const QR_URL = (enRepositorio || esLocal) ? URL_PAGES : APP_URL;
 
 ["btnApp", "btnHero"].forEach(id => document.getElementById(id).href = APP_URL);
-document.getElementById("txtApp").href = APP_URL;
-document.getElementById("txtApp").textContent = APP_URL;
+document.getElementById("txtApp").href = QR_URL;
+
+// Cada clic en un botón abre la app desde cero (versión nueva, sin caché)
+function abrirApp(evento) {
+  evento.preventDefault();
+  location.href = APP_URL + "?v=" + Date.now();
+}
+["btnApp", "btnHero"].forEach(id => document.getElementById(id).addEventListener("click", abrirApp));
+document.getElementById("txtApp").textContent = QR_URL;
 try {
-  new QRCode(document.getElementById("codigoQR"), {text: APP_URL, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M});
+  new QRCode(document.getElementById("codigoQR"), {text: QR_URL, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M});
 } catch (e) {
   document.getElementById("codigoQR").textContent = "Usa el botón de abajo para abrir la app.";
 }
